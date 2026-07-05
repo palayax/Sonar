@@ -1,0 +1,183 @@
+/* Sonar Presence Detector — dark theme */
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  --green: #3fb950;
+  --red: #f85149;
+  --amber: #d29922;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 { font-size: 20px; margin: 0; }
+
+.badge {
+  font-weight: 700;
+  font-size: 15px;
+  padding: 6px 18px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+}
+.badge.unknown { background: #21262d; color: var(--muted); }
+.badge.present { background: rgba(63, 185, 80, 0.2); color: var(--green); border: 1px solid var(--green); }
+.badge.absent  { background: rgba(248, 81, 73, 0.2);  color: var(--red);   border: 1px solid var(--red); }
+
+main {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 14px;
+  padding: 14px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.col { display: flex; flex-direction: column; gap: 14px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.card h2 {
+  font-size: 14px;
+  margin: 0 0 10px 0;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hint-inline { color: var(--muted); text-transform: none; font-weight: 400; }
+
+.wide { grid-column: 1 / -1; }
+
+#gaugeCard { text-align: center; }
+#gauge { max-width: 100%; }
+.prob-text { font-size: 34px; font-weight: 700; margin-top: -8px; }
+.mode-text { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+.btn-row { display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+
+button {
+  background: #21262d;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.primary { background: #1f6feb; border-color: #1f6feb; }
+
+.label-btn.present { border-color: var(--green); color: var(--green); }
+.label-btn.absent  { border-color: var(--red);   color: var(--red); }
+.label-btn.recording { animation: pulse 1s infinite; }
+@keyframes pulse { 50% { background: #30363d; } }
+
+.ctl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  margin: 10px 0;
+}
+.ctl.col-ctl { flex-direction: column; align-items: stretch; }
+.ctl input[type="range"] { flex: 1; max-width: 150px; }
+.ctl input[type="text"] {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.stats {
+  font-size: 12px;
+  color: var(--muted);
+  font-family: Consolas, monospace;
+  white-space: pre-wrap;
+  margin-top: 8px;
+}
+
+.help { font-size: 12px; color: var(--muted); margin: 4px 0 10px 0; }
+
+canvas#spectrum, canvas#waterfall {
+  width: 100%;
+  background: #010409;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.log-tools { display: flex; gap: 6px; align-items: center; }
+.log-tools select, .log-tools input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+.log-tools button { padding: 4px 10px; font-size: 12px; }
+
+.log-view {
+  background: #010409;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px;
+  height: 220px;
+  overflow-y: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.log-view .warn  { color: var(--amber); }
+.log-view .error { color: var(--red); }
+.log-view .debug { color: var(--muted); }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 14px;
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+}
+footer a { color: var(--accent); }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: 1fr; }
+}

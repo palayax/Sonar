@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonar Presence Detector</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;&#128246;&lt;/text&gt;&lt;/svg&gt;" />
+</head>
+<body>
+  <header>
+    <h1>&#128246; Sonar Presence Detector</h1>
+    <div id="stateBadge" class="badge unknown">UNKNOWN</div>
+  </header>
+
+  <main>
+    <!-- ============ LEFT COLUMN: gauge + controls ============ -->
+    <section class="col left">
+      <div class="card" id="gaugeCard">
+        <canvas id="gauge" width="260" height="200"></canvas>
+        <div id="probText" class="prob-text">--%</div>
+        <div id="modeText" class="mode-text">engine stopped</div>
+      </div>
+
+      <div class="card">
+        <h2>Controls</h2>
+        <div class="btn-row">
+          <button id="btnStart" class="primary">&#9654; Start</button>
+          <button id="btnStop" disabled>&#9632; Stop</button>
+          <button id="btnCalibrate" disabled>&#127760; Calibrate</button>
+        </div>
+
+        <label class="ctl">
+          <span>Stealth mode (&ge;18.5 kHz, inaudible to adults)</span>
+          <input type="checkbox" id="chkStealth" checked />
+        </label>
+
+        <label class="ctl">
+          <span>Carrier frequency: <b id="freqVal">19000</b> Hz</span>
+          <input type="range" id="sldFreq" min="18500" max="21000" step="100" value="19000" />
+        </label>
+
+        <label class="ctl">
+          <span>Output volume: <b id="volVal">80</b>%</span>
+          <input type="range" id="sldVol" min="0" max="100" step="5" value="80" />
+        </label>
+
+        <label class="ctl">
+          <span>Motion sensitivity: <b id="sensVal">6</b> dB</span>
+          <input type="range" id="sldSens" min="2" max="15" step="1" value="6" />
+        </label>
+
+        <label class="ctl">
+          <span>Absence timeout: <b id="timeoutVal">45</b> s</span>
+          <input type="range" id="sldTimeout" min="10" max="300" step="5" value="45" />
+        </label>
+
+        <div class="btn-row">
+          <button id="btnBeep" title="Plays a short audible beep to verify the speakers work">&#128266; Speaker test</button>
+        </div>
+        <div id="engineStats" class="stats"></div>
+      </div>
+
+      <div class="card">
+        <h2>Automation</h2>
+        <label class="ctl">
+          <span>Browser notification on state change</span>
+          <input type="checkbox" id="chkNotify" />
+        </label>
+        <label class="ctl col-ctl">
+          <span>Webhook URL (POST on state change, optional)</span>
+          <input type="text" id="txtWebhook" placeholder="https://example.com/hook" />
+        </label>
+      </div>
+    </section>
+
+    <!-- ============ RIGHT COLUMN: spectrum + training ============ -->
+    <section class="col right">
+      <div class="card">
+        <h2>Doppler spectrum <span class="hint-inline">(&plusmn;500 Hz around carrier)</span></h2>
+        <canvas id="spectrum" width="640" height="160"></canvas>
+        <canvas id="waterfall" width="640" height="120"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>Supervised learning</h2>
+        <p class="help">Teach the detector: press the matching button for ~10&nbsp;s while the
+          condition is true (sit still, move around, leave the room&hellip;). The model retrains
+          automatically and is saved in this browser.</p>
+        <div class="btn-row">
+          <button id="btnLabelPresent" class="label-btn present" disabled>&#9989; I'm present</button>
+          <button id="btnLabelAbsent" class="label-btn absent" disabled>&#128683; Room is empty</button>
+        </div>
+        <label class="ctl">
+          <span>Auto-label "present" on keyboard/mouse activity (this tab)</span>
+          <input type="checkbox" id="chkAutoLabel" />
+        </label>
+        <div id="trainStats" class="stats">no samples yet</div>
+        <div class="btn-row">
+          <button id="btnResetModel">Reset model</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FULL WIDTH: log console ============ -->
+    <section class="card wide" id="logCard">
+      <h2>Audit log
+        <span class="log-tools">
+          <select id="logLevel">
+            <option value="debug">debug+</option>
+            <option value="info" selected>info+</option>
+            <option value="warn">warn+</option>
+            <option value="error">error</option>
+          </select>
+          <input type="text" id="logFilter" placeholder="filter text/event&hellip;" />
+          <button id="btnLogCopy">Copy</button>
+          <button id="btnLogDownload">Download NDJSON</button>
+          <button id="btnLogClear">Clear view</button>
+        </span>
+      </h2>
+      <pre id="logView" class="log-view"></pre>
+    </section>
+  </main>
+
+  <footer>
+    All audio is processed locally in your browser &mdash; nothing is recorded or uploaded.
+    <a href="https://github.com/palayax/Sonar" target="_blank" rel="noopener">Source</a>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
